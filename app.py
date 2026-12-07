@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, render_template, send_from_directory
+from flask import Flask, send_from_directory
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -15,7 +15,8 @@ app = Flask(
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    # The page is plain HTML, so serve it directly without Jinja rendering.
+    return send_from_directory(BASE_DIR / "templates", "index.html")
 
 
 @app.get("/sw.js")
