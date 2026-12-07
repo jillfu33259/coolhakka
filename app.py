@@ -1,6 +1,16 @@
+from pathlib import Path
+
 from flask import Flask, render_template, send_from_directory
 
-app = Flask(__name__)
+BASE_DIR = Path(__file__).resolve().parent
+
+# Resolve templates and assets beside this file, regardless of Render's
+# current working directory or the directory used to launch Gunicorn.
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static"),
+)
 
 
 @app.get("/")
@@ -11,7 +21,7 @@ def home():
 @app.get("/sw.js")
 def service_worker():
     # Serve the worker at the site root so it can control the whole PWA.
-    return send_from_directory("static", "sw.js", mimetype="application/javascript")
+    return send_from_directory(BASE_DIR / "static", "sw.js", mimetype="application/javascript")
 
 
 if __name__ == "__main__":
