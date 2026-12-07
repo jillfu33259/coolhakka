@@ -1,0 +1,13 @@
+{
+  "name": "客語通勤族 Hakka Commute",
+  "short_name": "客語通勤",
+  "description": "每天五分鐘，把客語帶進通勤與和家人的日常。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "lang": "zh-Hant-TW",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
